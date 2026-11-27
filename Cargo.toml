@@ -1,0 +1,25 @@
+[package]
+name = "specsim"
+version = "0.1.0"
+edition = "2021"
+description = "Speculative decoding simulator with exact linear verification"
+license = "MIT"
+readme = "README.md"
+keywords = ["speculative-decoding", "inference", "llm", "simulation"]
+categories = ["science", "algorithms"]
+
+[lib]
+name = "specsim"
+path = "src/lib.rs"
+
+[[bin]]
+name = "specsim"
+path = "src/main.rs"
+
+[[bin]]
+name = "bench"
+path = "benches/bench.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
