@@ -1,5 +1,5 @@
 [package]
-name = "specsim"
+name = "speculative-sphinx"
 version = "0.1.0"
 edition = "2021"
 description = "Speculative decoding simulator with exact linear verification"
@@ -9,11 +9,11 @@ keywords = ["speculative-decoding", "inference", "llm", "simulation"]
 categories = ["science", "algorithms"]
 
 [lib]
-name = "specsim"
+name = "speculative_sphinx"
 path = "src/lib.rs"
 
 [[bin]]
-name = "specsim"
+name = "speculative-sphinx"
 path = "src/main.rs"
 
 [[bin]]

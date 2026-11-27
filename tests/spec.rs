@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 //! Exact single-step and chain speculative sampling tests.
 
-use specsim::distributions::residual;
-use specsim::rng::Rng;
-use specsim::spec::{step, verify_chain};
+use speculative_sphinx::distributions::residual;
+use speculative_sphinx::rng::Rng;
+use speculative_sphinx::spec::{step, verify_chain};
 
 #[test]
 fn single_step_matches_target_marginal() {

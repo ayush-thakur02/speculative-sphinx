@@ -4,8 +4,8 @@
 use std::hint::black_box;
 use std::time::Instant;
 
-use specsim::rng::Rng;
-use specsim::sim::{simulate, SimConfig};
+use speculative_sphinx::rng::Rng;
+use speculative_sphinx::sim::{simulate, SimConfig};
 
 fn main() {
     println!("quality,draft_length,steps,median_ms,tokens_per_step");

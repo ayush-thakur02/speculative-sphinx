@@ -1,4 +1,4 @@
-# specsim correctness notes
+# speculative-sphinx correctness notes
 
 ## 1. Single-token rejection sampling
 

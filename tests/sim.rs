@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 //! Simulation behavior tests.
 
-use specsim::rng::Rng;
-use specsim::sim::{simulate, SimConfig};
+use speculative_sphinx::rng::Rng;
+use speculative_sphinx::sim::{simulate, SimConfig};
 
 #[test]
 fn better_draft_quality_accepts_more() {

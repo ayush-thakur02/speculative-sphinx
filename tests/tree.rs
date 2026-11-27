@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 //! Tree mask and structural verification tests.
 
-use specsim::rng::Rng;
-use specsim::tree::{build_tree_mask, full_tree, verify_tree};
+use speculative_sphinx::rng::Rng;
+use speculative_sphinx::tree::{build_tree_mask, full_tree, verify_tree};
 
 #[test]
 fn prefix_mask_is_correct() {

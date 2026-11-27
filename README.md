@@ -1,4 +1,4 @@
-# specsim
+# speculative-sphinx
 
 A speculative-decoding simulator in Rust: exact single-token rejection sampling, exact
 linear-chain verification, deterministic draft-quality experiments, and a documented

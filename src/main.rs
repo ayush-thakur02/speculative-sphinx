@@ -3,10 +3,10 @@
 
 use std::collections::HashMap;
 
-use specsim::rng::Rng;
-use specsim::sim::{simulate, SimConfig};
-use specsim::tree::{build_tree_mask, full_tree};
-use specsim::Result;
+use speculative_sphinx::rng::Rng;
+use speculative_sphinx::sim::{simulate, SimConfig};
+use speculative_sphinx::tree::{build_tree_mask, full_tree};
+use speculative_sphinx::Result;
 
 fn main() {
     if let Err(error) = run() {
@@ -30,7 +30,7 @@ fn run() -> Result<()> {
             print_usage();
             Ok(())
         }
-        other => Err(specsim::Error::input(format!(
+        other => Err(speculative_sphinx::Error::input(format!(
             "unknown command {other:?}; run with --help"
         ))),
     }
@@ -123,7 +123,7 @@ fn config_from_options(options: &HashMap<String, String>) -> Result<SimConfig> {
         steps: usize_option(options, "--steps", 1_000)?,
     };
     if config.vocab < 2 || config.draft_length == 0 || config.steps == 0 {
-        return Err(specsim::Error::input("invalid simulation dimensions"));
+        return Err(speculative_sphinx::Error::input("invalid simulation dimensions"));
     }
     Ok(config)
 }
@@ -146,7 +146,7 @@ fn usize_option(options: &HashMap<String, String>, name: &str, default: usize) -
     match options.get(name) {
         Some(value) => value
             .parse()
-            .map_err(|_| specsim::Error::input(format!("{name} must be an integer"))),
+            .map_err(|_| speculative_sphinx::Error::input(format!("{name} must be an integer"))),
         None => Ok(default),
     }
 }
@@ -155,7 +155,7 @@ fn u64_option(options: &HashMap<String, String>, name: &str, default: u64) -> Re
     match options.get(name) {
         Some(value) => value
             .parse()
-            .map_err(|_| specsim::Error::input(format!("{name} must be an integer"))),
+            .map_err(|_| speculative_sphinx::Error::input(format!("{name} must be an integer"))),
         None => Ok(default),
     }
 }
@@ -164,7 +164,7 @@ fn f64_option(options: &HashMap<String, String>, name: &str, default: f64) -> Re
     match options.get(name) {
         Some(value) => value
             .parse()
-            .map_err(|_| specsim::Error::input(format!("{name} must be numeric"))),
+            .map_err(|_| speculative_sphinx::Error::input(format!("{name} must be numeric"))),
         None => Ok(default),
     }
 }
@@ -181,7 +181,7 @@ fn list_f64(
             .map(|part| {
                 part.trim()
                     .parse()
-                    .map_err(|_| specsim::Error::input(format!("{name} must be numeric")))
+                    .map_err(|_| speculative_sphinx::Error::input(format!("{name} must be numeric")))
             })
             .collect(),
     }
@@ -199,7 +199,7 @@ fn list_usize(
             .map(|part| {
                 part.trim()
                     .parse()
-                    .map_err(|_| specsim::Error::input(format!("{name} must be integers")))
+                    .map_err(|_| speculative_sphinx::Error::input(format!("{name} must be integers")))
             })
             .collect(),
     }
@@ -208,10 +208,10 @@ fn list_usize(
 fn print_usage() {
     println!(
         "\
-specsim — speculative decoding simulator
+speculative-sphinx — speculative decoding simulator
 
 USAGE:
-  specsim <command> [options]
+  speculative-sphinx <command> [options]
 
 COMMANDS:
   simulate  Run one synthetic configuration
